@@ -1,0 +1,12 @@
+btrfs-progs
+dosfstools
+e2fsprogs
+ntfs-3g
+qml6-module-qtquick
+qml6-module-qtquick-controls
+qml6-module-qtquick-layouts
+qml6-module-qtquick-templates
+qml6-module-qtquick-window
+qt6-image-formats-plugins
+udisks2
+xfsprogs
