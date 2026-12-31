@@ -1,0 +1,44 @@
+name: Build ISO
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: debian:trixie
+      options: --privileged
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install live-build
+        run: |
+          apt-get update
+          apt-get install -y live-build ca-certificates curl
+      - name: Configure
+        run: lb config
+      - name: Build
+        run: lb build
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+          if-no-files-found: ignore
+      - name: Rename ISO
+        run: |
+          ls -lh *.iso
+          mv live-image-amd64.hybrid.iso basalt-linux-2.0-xfce-amd64.iso
+          sha256sum basalt-linux-2.0-xfce-amd64.iso > basalt-linux-2.0-xfce-amd64.iso.sha256
+      - name: Upload ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: basalt-linux-2.0-xfce-amd64
+          path: |
+            basalt-linux-2.0-xfce-amd64.iso
+            basalt-linux-2.0-xfce-amd64.iso.sha256
+          if-no-files-found: error

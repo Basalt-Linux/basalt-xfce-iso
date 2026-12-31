@@ -1,0 +1,9 @@
+PRETTY_NAME="Basalt Linux 2.0 (Xfce)"
+NAME="Basalt Linux"
+VERSION_ID="2.0"
+VERSION="2.0 (Xfce)"
+ID=basalt
+ID_LIKE=debian
+LOGO=basalt-logo
+HOME_URL="https://basaltlinux.gitlab.io"
+SUPPORT_URL="https://basaltlinux.gitlab.io"

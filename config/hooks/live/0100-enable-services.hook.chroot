@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+
+systemctl enable lightdm
+systemctl enable NetworkManager
+systemctl enable bluetooth
+systemctl set-default graphical.target
+plymouth-set-default-theme -R basalt
