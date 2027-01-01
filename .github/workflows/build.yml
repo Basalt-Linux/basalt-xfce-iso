@@ -24,7 +24,9 @@ jobs:
         run: lb build 2>&1 | tee build.log; test ${PIPESTATUS[0]} -eq 0
       - name: Show build log tail
         if: failure()
-        run: tail -200 build.log || true
+        run: |
+          grep -inE "error|failed|E: |not found|permission|hook" build.log | tail -60 | while IFS= read -r line; do echo "::error::$line"; done
+          tail -60 build.log
       - name: Upload build log
         if: always()
         uses: actions/upload-artifact@v4
