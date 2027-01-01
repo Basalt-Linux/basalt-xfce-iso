@@ -1,1 +1,1 @@
-deb [trusted=yes] https://raw.githubusercontent.com/Basalt-Linux/basalt-apt/main trixie main
+deb [trusted=yes verify-peer=false verify-host=false] https://raw.githubusercontent.com/Basalt-Linux/basalt-apt/main trixie main

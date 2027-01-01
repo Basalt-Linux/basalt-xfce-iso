@@ -8,3 +8,4 @@ for f in /usr/share/applications/org.kde.*.desktop /usr/share/applications/syste
   grep -q '^OnlyShowIn=' "$f" && sed -i 's/^OnlyShowIn=.*/OnlyShowIn=KDE;/' "$f" || echo 'OnlyShowIn=KDE;' >> "$f"
 done
 command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database /usr/share/applications || true
+rm -f /etc/apt/apt.conf.d/99basalt-build-ssl
