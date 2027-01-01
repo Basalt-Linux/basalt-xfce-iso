@@ -24,7 +24,9 @@ jobs:
         run: |
           lb bootstrap 2>&1 | tee build.log
           mkdir -p chroot/etc/ssl/certs
-          cp /etc/ssl/certs/ca-certificates.crt chroot/etc/ssl/certs/ca-certificates.crt
+          cp -a /etc/ssl/certs/. chroot/etc/ssl/certs/
+          mkdir -p chroot/etc/apt/apt.conf.d
+          printf 'Acquire::https::CaInfo "/etc/ssl/certs/ca-certificates.crt";\n' > chroot/etc/apt/apt.conf.d/99basalt-cainfo
           lb build 2>&1 | tee -a build.log; test ${PIPESTATUS[0]} -eq 0
       - name: Show build log tail
         if: failure()
