@@ -19,5 +19,8 @@ lb config noauto \
     --memtest none \
     --bootloaders "grub-pc grub-efi" \
     --apt-options "--yes -o Acquire::https::Verify-Peer=false -o Acquire::https::Verify-Host=false" \
+    --mirror-bootstrap "http://deb.debian.org/debian" \
+    --mirror-chroot "http://deb.debian.org/debian" \
+    --mirror-binary "http://deb.debian.org/debian" \
     --debootstrap-options "--include=ca-certificates" \
     "${@}"

@@ -1,9 +1,1 @@
-basalt-artwork
-basalt-xfce-theme
-basalt-xfce-default-settings
-basalt-branding
-basalt-plymouth-theme
-basalt-grub-theme
-basalt-icon-theme
-basalt-cursor-theme
-basalt-welcome
+# Basalt packages are downloaded in the build workflow.
