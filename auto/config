@@ -18,5 +18,6 @@ lb config noauto \
     --source false \
     --memtest none \
     --bootloaders "grub-pc grub-efi" \
+    --apt-options "--yes -o Acquire::https::Verify-Peer=false -o Acquire::https::Verify-Host=false" \
     --debootstrap-options "--include=ca-certificates" \
     "${@}"
