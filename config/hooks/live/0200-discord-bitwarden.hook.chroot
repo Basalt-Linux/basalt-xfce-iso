@@ -11,5 +11,5 @@ DEBIAN_FRONTEND=noninteractive curl -kfL https://packages.mozilla.org/apt/dists/
 ff=$(awk '/^Package: firefox$/{f=1} f&&/^Filename:/{print $2; exit}' mozilla-packages)
 curl -kfL "https://packages.mozilla.org/apt/$ff" -o firefox.deb
 test "$(dpkg-deb -f firefox.deb Package)" = "firefox"
-DEBIAN_FRONTEND=noninteractive apt-get install -y ./discord.deb ./bitwarden.deb ./firefox.deb
+DEBIAN_FRONTEND=noninteractive apt-get install -y --allow-downgrades ./discord.deb ./bitwarden.deb ./firefox.deb
 rm -f discord.deb bitwarden.deb firefox.deb mozilla-packages
