@@ -41,7 +41,7 @@ jobs:
       - name: Show build log tail
         if: failure()
         run: |
-          sed -n "13300,13380p" build.log | grep -inE "." | head -10 | while IFS= read -r line; do echo "::error::$line"; done
+          awk "NR>=13280 && NR<=13373" build.log | head -10 | while IFS= read -r line; do echo "::error::$line"; done; awk "NR>=13340 && NR<=13373" build.log | tail -10
           tail -60 build.log
       - name: Upload build log
         if: always()
