@@ -21,10 +21,10 @@ jobs:
       - name: Configure
         run: lb config
       - name: Build
-        run: lb build
+        run: lb build 2>&1 | tee build.log; test ${PIPESTATUS[0]} -eq 0
       - name: Show build log tail
         if: failure()
-        run: tail -100 build.log
+        run: tail -200 build.log || true
       - name: Upload build log
         if: always()
         uses: actions/upload-artifact@v4
