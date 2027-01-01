@@ -18,31 +18,13 @@ jobs:
         run: |
           apt-get update
           apt-get install -y live-build ca-certificates curl
-      - name: Download Basalt and Firefox packages
-        run: |
-          mkdir -p config/packages.chroot
-          base=https://raw.githubusercontent.com/Basalt-Linux/basalt-apt/main/pool/main
-          for deb in b/basalt-artwork/basalt-artwork_2.1_all.deb b/basalt-branding/basalt-branding_2.0_all.deb b/basalt-cursor-theme/basalt-cursor-theme_2.0_all.deb b/basalt-grub-theme/basalt-grub-theme_3.1_all.deb b/basalt-icon-theme/basalt-icon-theme_2.3_all.deb b/basalt-plymouth-theme/basalt-plymouth-theme_2.1_all.deb b/basalt-welcome/basalt-welcome_1.6_all.deb b/basalt-xfce-default-settings/basalt-xfce-default-settings_1.5_all.deb b/basalt-xfce-theme/basalt-xfce-theme_2.2_all.deb c/calamares-settings-basalt/calamares-settings-basalt_2.4_all.deb; do
-            curl -kfsSL "$base/$deb" -o "config/packages.chroot/$(basename $deb)"
-          done
-          ls -lh config/packages.chroot
       - name: Configure
-        run: |
-          chmod +x auto/config
-          lb config
+        run: lb config
       - name: Build
-        run: |
-          lb bootstrap 2>&1 | tee build.log
-          mkdir -p chroot/etc/ssl/certs
-          cp -a /etc/ssl/certs/. chroot/etc/ssl/certs/
-          mkdir -p chroot/etc/apt/apt.conf.d
-          printf 'Acquire::https::Verify-Peer "false";\nAcquire::https::Verify-Host "false";\n' > chroot/etc/apt/apt.conf.d/99basalt-cainfo
-          lb build 2>&1 | tee -a build.log; test ${PIPESTATUS[0]} -eq 0
+        run: lb build
       - name: Show build log tail
         if: failure()
-        run: |
-          grep -inE "E: |downgrad" build.log | tail -10 | while IFS= read -r line; do echo "::error::$line"; done
-          tail -60 build.log
+        run: tail -100 build.log
       - name: Upload build log
         if: always()
         uses: actions/upload-artifact@v4
