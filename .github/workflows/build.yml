@@ -28,6 +28,7 @@ jobs:
           ls -lh config/packages.chroot
       - name: Configure
         run: |
+          chmod +x auto/config
           lb config
           grep -hE "LB_ARCHIVE_AREAS|LB_DISTRIBUTION|LB_MIRROR|LB_PARENT" config/bootstrap config/chroot config/common 2>/dev/null | while IFS= read -r line; do echo "::error::$line"; done
       - name: Build
