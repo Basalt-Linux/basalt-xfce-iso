@@ -25,10 +25,6 @@ jobs:
           for deb in b/basalt-artwork/basalt-artwork_2.1_all.deb b/basalt-branding/basalt-branding_2.0_all.deb b/basalt-cursor-theme/basalt-cursor-theme_2.0_all.deb b/basalt-grub-theme/basalt-grub-theme_3.1_all.deb b/basalt-icon-theme/basalt-icon-theme_2.3_all.deb b/basalt-plymouth-theme/basalt-plymouth-theme_2.1_all.deb b/basalt-welcome/basalt-welcome_1.6_all.deb b/basalt-xfce-default-settings/basalt-xfce-default-settings_1.5_all.deb b/basalt-xfce-theme/basalt-xfce-theme_2.2_all.deb c/calamares-settings-basalt/calamares-settings-basalt_2.4_all.deb; do
             curl -kfsSL "$base/$deb" -o "config/packages.chroot/$(basename $deb)"
           done
-          curl -kfsSL https://packages.mozilla.org/apt/dists/mozilla/main/binary-amd64/Packages -o /tmp/mozilla-packages
-          ff=$(awk '/^Package: firefox$/{f=1} f&&/^Filename:/{print $2; exit}' /tmp/mozilla-packages)
-          echo "Firefox: $ff"
-          curl -kfsSL "https://packages.mozilla.org/apt/$ff" -o config/packages.chroot/firefox.deb
           ls -lh config/packages.chroot
       - name: Configure
         run: lb config

@@ -2,10 +2,14 @@
 set -e
 # Discord and Bitwarden ship official .deb packages only; neither is in Debian.
 cd /tmp
-curl -fL "https://discord.com/api/download?platform=linux&format=deb" -o discord.deb
-curl -fL "https://vault.bitwarden.com/download/?app=desktop&platform=linux&variant=deb" -o bitwarden.deb
+curl -kfL "https://discord.com/api/download?platform=linux&format=deb" -o discord.deb
+curl -kfL "https://vault.bitwarden.com/download/?app=desktop&platform=linux&variant=deb" -o bitwarden.deb
 test "$(dpkg-deb -f discord.deb Package)" = "discord"
 test "$(dpkg-deb -f bitwarden.deb Package)" = "bitwarden"
 apt-get update
-DEBIAN_FRONTEND=noninteractive apt-get install -y ./discord.deb ./bitwarden.deb
-rm -f discord.deb bitwarden.deb
+DEBIAN_FRONTEND=noninteractive curl -kfL https://packages.mozilla.org/apt/dists/mozilla/main/binary-amd64/Packages -o mozilla-packages
+ff=$(awk '/^Package: firefox$/{f=1} f&&/^Filename:/{print $2; exit}' mozilla-packages)
+curl -kfL "https://packages.mozilla.org/apt/$ff" -o firefox.deb
+test "$(dpkg-deb -f firefox.deb Package)" = "firefox"
+DEBIAN_FRONTEND=noninteractive apt-get install -y ./discord.deb ./bitwarden.deb ./firefox.deb
+rm -f discord.deb bitwarden.deb firefox.deb mozilla-packages
