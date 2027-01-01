@@ -1,1 +1,1 @@
-deb [verify-peer=false verify-host=false signed-by=/etc/apt/trusted.gpg.d/mozilla.asc.key.chroot.asc] http://packages.mozilla.org/apt mozilla main
+deb [verify-peer=false verify-host=false signed-by=/etc/apt/trusted.gpg.d/mozilla.asc.key.chroot.asc] https://packages.mozilla.org/apt mozilla main

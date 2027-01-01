@@ -21,7 +21,11 @@ jobs:
       - name: Configure
         run: lb config
       - name: Build
-        run: lb build 2>&1 | tee build.log; test ${PIPESTATUS[0]} -eq 0
+        run: |
+          lb bootstrap 2>&1 | tee build.log
+          mkdir -p chroot/etc/ssl/certs
+          cp /etc/ssl/certs/ca-certificates.crt chroot/etc/ssl/certs/ca-certificates.crt
+          lb build 2>&1 | tee -a build.log; test ${PIPESTATUS[0]} -eq 0
       - name: Show build log tail
         if: failure()
         run: |
