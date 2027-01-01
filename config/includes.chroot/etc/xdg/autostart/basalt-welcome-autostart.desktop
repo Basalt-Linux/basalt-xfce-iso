@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Basalt Welcome
+Exec=basalt-welcome --autostart
+Icon=basalt-logo
+Terminal=false
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=3
+OnlyShowIn=XFCE;

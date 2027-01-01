@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+# Hide KDE desktop apps from the Xfce menu. The installer itself
+# is not a menu entry and is not touched.
+for f in /usr/share/applications/org.kde.*.desktop /usr/share/applications/systemsettings.desktop /usr/share/applications/kcm_*.desktop; do
+  [ -f "$f" ] || continue
+  grep -q '^NoDisplay=' "$f" && sed -i 's/^NoDisplay=.*/NoDisplay=true/' "$f" || echo 'NoDisplay=true' >> "$f"
+  grep -q '^OnlyShowIn=' "$f" && sed -i 's/^OnlyShowIn=.*/OnlyShowIn=KDE;/' "$f" || echo 'OnlyShowIn=KDE;' >> "$f"
+done
+command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database /usr/share/applications || true

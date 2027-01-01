@@ -3,3 +3,6 @@ GRUB_TIMEOUT=5
 GRUB_DISTRIBUTOR="Basalt Linux"
 GRUB_CMDLINE_LINUX_DEFAULT="quiet splash loglevel=3 vt.handoff=7"
 GRUB_CMDLINE_LINUX=""
+GRUB_BACKGROUND="/boot/grub/themes/basalt/grub-16x9.png"
+GRUB_GFXPAYLOAD_LINUX="keep"
+GRUB_GFXMODE="auto"
