@@ -12,7 +12,7 @@ lb config noauto \
     --bootappend-live-failsafe "boot=live components memtest noapic noapm nodma nomce nosmp nosplash vga=788 username=basalt hostname=basalt timezone=Asia/Karachi" \
     --iso-application "Basalt Linux" \
     --iso-publisher "Basalt Linux" \
-    --iso-volume "Basalt Linux Xfce 2.0" \
+    --iso-volume "Basalt Linux 2.0 Debian 13" \
     --checksums sha256 \
     --compression xz \
     --source false \
